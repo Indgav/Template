@@ -1,0 +1,66 @@
+# Pre-commit config — ties RULE.md conventions to an actual gate instead of
+# relying on the agent remembering them. Requires: pip install pre-commit --break-system-packages
+# then: pre-commit install
+#
+# Uncomment only the stacks present in this repo (see AGENTS.md §0 stack detection).
+
+repos:
+  # --- Bash ---
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+
+  # --- Python ---
+  # - repo: https://github.com/astral-sh/ruff-pre-commit
+  #   rev: v0.6.0
+  #   hooks:
+  #     - id: ruff
+  #       args: [--fix]
+
+  # --- JS/Node (local hooks, needs eslint installed via npm) ---
+  # - repo: local
+  #   hooks:
+  #     - id: eslint
+  #       name: eslint
+  #       entry: npx eslint
+  #       language: system
+  #       files: \.(js|mjs)$
+
+  # --- TypeScript (local hook, needs eslint + typescript-eslint) ---
+  # - repo: local
+  #   hooks:
+  #     - id: eslint-ts
+  #       name: eslint (typescript)
+  #       entry: npx eslint
+  #       language: system
+  #       files: \.(ts|tsx)$
+
+  # --- Go ---
+  # - repo: https://github.com/golangci/golangci-lint
+  #   rev: v1.59.0
+  #   hooks:
+  #     - id: golangci-lint
+
+  # --- Rust ---
+  # - repo: local
+  #   hooks:
+  #     - id: cargo-fmt
+  #       name: cargo fmt
+  #       entry: cargo fmt -- --check
+  #       language: system
+  #       files: \.rs$
+  #     - id: cargo-clippy
+  #       name: cargo clippy
+  #       entry: cargo clippy -- -D warnings
+  #       language: system
+  #       files: \.rs$
+
+  # --- PHP/Laravel (local hook, needs pint installed via composer) ---
+  # - repo: local
+  #   hooks:
+  #     - id: pint
+  #       name: laravel pint
+  #       entry: ./vendor/bin/pint --test
+  #       language: system
+  #       files: \.php$

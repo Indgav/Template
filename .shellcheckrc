@@ -1,0 +1,7 @@
+# ShellCheck config — enforces RULE.md Bash conventions (quoting, set -euo pipefail).
+# Copy into project root as `.shellcheckrc`. Requires: shellcheck installed.
+
+shell=bash
+enable=all
+# quote-safe-variables, require-variable-braces are part of "all"
+disable=SC2312  # command substitution masking return value — too noisy for one-liners
